@@ -21,12 +21,15 @@ def main():
         help="Path to the file",
     )
 
+    # Retrieve and sort the available hashing algorithms
+    available_algorithms = ", ".join(sorted(hashlib.algorithms_available))
+
     # Allow algorithm selection, defaulting to SHA-256
     parser.add_argument(
         "-alg",
         type=str,
         default="sha256",
-        help="Hashing algorithm (default: sha256)",
+        help=f"Hashing algorithm (default: sha256). Available: {available_algorithms}",
     )
 
     # Define how the generated hash should be output
